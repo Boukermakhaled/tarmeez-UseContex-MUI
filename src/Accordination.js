@@ -8,8 +8,12 @@ import ExpandMoreIcon from '@mui/icons-material/ExpandMore';
 import Button from '@mui/material/Button';
 import { Switch } from '@mui/material';
 import { green,pink } from '@mui/material/colors';
+import Hello from './HelloWorld';
+import { useState } from 'react';
+import Collapse from '@mui/material/Collapse';
 
 export default function AccordionUsage() {
+    const [isChecked, setChecked] = useState(true);
   return (
     <div>
       <Accordion>
@@ -34,10 +38,13 @@ export default function AccordionUsage() {
           <Typography component="span">Accordion 2</Typography>
         </AccordionSummary>
         <AccordionDetails>
-          <Switch defaultChecked color='success'/>
+          <Switch  checked={isChecked} onChange={()=>{
+            setChecked(!isChecked);
+          }} color='success'/>
         </AccordionDetails>
       </Accordion>
-      
+     <Collapse in={isChecked} collapsedSize={65}> <Hello/></Collapse>
+    
     </div>
   );
 }

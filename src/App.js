@@ -26,7 +26,7 @@ function App() {
     <div className="App">
       <Container maxWidth='md'>
         <AccordionUsage />
-        <Hello />
+        {/* <Hello /> */}
       </Container>
     </div>
 
